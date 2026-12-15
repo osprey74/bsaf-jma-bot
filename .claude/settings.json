@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=jma-alert-bot.bsky.social&limit=8&filter=posts_no_replies\")",
+      "Bash(python -c ' *)",
+      "Bash(curl -s \"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=jma-alert-bot.bsky.social&limit=15&filter=posts_no_replies\")",
+      "Bash(PYTHONIOENCODING=utf-8 python -c ' *)",
+      "Bash(curl -s \"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=jma-alert-bot.bsky.social&limit=40&filter=posts_no_replies\")",
+      "Bash(PYTHONIOENCODING=utf-8 python check.py)",
+      "Bash(echo \"=== exit: $? ===\")",
+      "Bash(curl -s \"https://www.data.jma.go.jp/developer/xml/feed/extra.xml\" -o extra.xml)",
+      "Bash(curl -s \"https://www.data.jma.go.jp/developer/xml/feed/extra_l.xml\" -o extra_l.xml)",
+      "Bash(PYTHONIOENCODING=utf-8 python count.py)",
+      "Bash(PYTHONIOENCODING=utf-8 python coverage.py)",
+      "Bash(PYTHONIOENCODING=utf-8 python vxko_survey.py)",
+      "Bash(bun scripts/dry-flood.ts)",
+      "Bash(cp bs/bs_0.xml g:/dev/bsaf-kikikuru-bot/tests/fixtures/vpbs50_linear-rainband_imminent.xml)",
+      "Bash(cp bs/bs_1.xml g:/dev/bsaf-kikikuru-bot/tests/fixtures/vpbs50_record-rain_skip.xml)",
+      "Bash(bun scripts/dry-bosai.ts)",
+      "Bash(python -c \"import json; json.load\\(open\\('bot-definition.json',encoding='utf-8'\\)\\); print\\('bot-definition.json valid JSON'\\)\")",
+      "Bash(fly auth *)",
+      "Bash(python -c \"import json; json.load\\(open\\('bot-definition.json',encoding='utf-8'\\)\\); print\\('bot-definition.json valid'\\)\")",
+      "Bash(python -c \"import json; json.load\\(open\\('bot-definition.json',encoding='utf-8'\\)\\); print\\('json valid'\\)\")",
+      "Bash(sed -i 's/p\\\\.dedupeKey === \"flood:jp-yamagata:level2\"/p.dedupeKey.startsWith\\(\"flood:jp-yamagata:level2\"\\)/g' tests/floodForecast.test.ts)",
+      "Bash(sed -i 's/p\\\\.dedupeKey === \"flood:jp-akita:level3\"/p.dedupeKey.startsWith\\(\"flood:jp-akita:level3\"\\)/g' tests/floodForecast.test.ts)",
+      "Bash(sed -i 's/p\\\\.dedupeKey === \"flood:jp-akita:cancelled\"/p.dedupeKey.startsWith\\(\"flood:jp-akita:cancelled\"\\)/g' tests/floodForecast.test.ts)",
+      "Bash(sed -i 's/p\\\\.dedupeKey === \"linear-rainband-warning:jp-tokyo:level4\"/p.dedupeKey.startsWith\\(\"linear-rainband-warning:jp-tokyo:level4\"\\)/g' tests/bosaiReport.test.ts)",
+      "Bash(sed -i 's/expect\\(p\\\\.dedupeKey\\)\\\\.toBe\\(\"heavy-rain:jp-nagano:warning\"\\);/expect\\(p.dedupeKey.startsWith\\(\"heavy-rain:jp-nagano:warning\"\\)\\).toBe\\(true\\);/' tests/migration.test.ts)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('bot-definition.json','utf8'\\)\\); console.log\\('JSON valid'\\)\")",
+      "Bash(PYTHONIOENCODING=utf-8 python announce.py)",
+      "Bash(PYTHONIOENCODING=utf-8 python bio.py)",
+      "Bash(PYTHONIOENCODING=utf-8 python bio2.py)",
+      "Bash(curl -s \"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=bsaf-kikikuru-bot.bsky.social&limit=80&filter=posts_no_replies\" -o kiki2.json)",
+      "Bash(bun scripts/dry-weatherinfo.ts)"
+    ]
+  }
+}
